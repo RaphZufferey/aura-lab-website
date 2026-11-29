@@ -11,6 +11,63 @@ Outdated versions, kept for reference:
 - Old EPFL code for NRF52: [FAAV-Seeeduino](https://github.com/MIT-AURA-Lab/FAAV-Seeeduino)
 - Old MIT code for NRF52/ESP32: [FAAV-AUK](https://github.com/MIT-AURA-Lab/FAAV-AUK)
 
+### Autocal details {#autocal}
+
+The short procedure is in [Module 4](/sessions/04-control.qmd#high-speed-calibration). This section explains what each step does and what to do when it fails.
+
+#### What it does
+
+The delay between reading the encoder and updating the PWM is fixed, so the angle error it causes grows with speed. Autocal steps the motor through 100, 200, ... rad/s and, at each speed, searches for the angle offset that minimises the d-axis current (the part of the current that makes heat instead of torque). The result is a lookup table (LUT) of offset against speed, saved to the ESC's flash.
+
+| Command | Effect |
+|------------------------------------|------------------------------------|
+| `Zc` | Sensor check. Sweeps the rotor about 50° forward and back (about 2 s) and replies `ZCHK:OK est. pp=7.0x`. The number should be close to 7, the pole-pair count |
+| `Zp` | Pin the alignment: store the electrical zero found at this boot so later boots reuse it. The LUT is measured relative to this zero |
+| `Zu` | Unpin. The next boot measures the alignment again |
+| `A1000` | Run autocal up to 1000 rad/s at the motor. `A` alone sweeps the full table, to 2500 rad/s |
+| `K` | Report stored tables. After a good run: `LUT V=0 Vmax=0 E=1 Emax=1000` |
+| `GE` | Print the stored table, one `LUTVAL` line per 100 rad/s |
+
+#### What a good run looks like
+
+One line per speed, then the result (the angles here are only an illustration):
+
+```         
+CAL:OBJ id
+CAL:STEP 1/10 speed=100 angle=0.0512
+CAL:STEP 2/10 speed=200 angle=0.1031
+...
+CAL:STEP 10/10 speed=1000 angle=0.5148
+AUTOCAL:OK E
+```
+
+The `angle` values should change smoothly and almost linearly with speed. On the reference board that is about 0.05 rad per 100 rad/s, so about 0.5 rad at 1000 rad/s. If a value jumps or the sequence zig-zags, run `A1000` again.
+
+To confirm the table was stored, power-cycle the ESC and send `K`. Keep a copy of the `GE` output, together with the loop frequency from `F`, in your lab notes.
+
+#### When it fails
+
+| Last line printed | What it means | What to do |
+|------------------|---------------------------|---------------------------|
+| `ZCHK:FAIL` or `ZCHK:ERR not ready` (from `Zc`) | The sensor did not follow the rotor, or the ESC failed to start | Do not run autocal. Check the encoder wiring and the magnet |
+| `CAL:FAIL ...` then `AUTOCAL:ERR speed` | The motor did not reach the speed of that step. Nothing was saved | Check the supply is at 16 V and not in current limit, the crank is off and nothing rubs. Run again |
+| `AUTOCAL:ERR mode` | The torque control mode was changed in Studio | Power-cycle the ESC and run again without touching the torque mode |
+| `AUTOCAL:OK V` | The torque control mode was changed, and the wrong table was calibrated | Power-cycle the ESC and run again |
+| `AUTOCAL:ERR save` | The write to flash failed | Run again. If it repeats, tell an instructor |
+| `AUTOCAL:ERR cap` | The number after `A` was below 100 | Send `A1000` |
+| Nothing at all | The ESC is not receiving | Check `L1` lights the LED, then check the Seeeduino relay |
+
+: What autocal prints when it ends
+
+#### Things to know
+
+- **The sweep cannot be interrupted.** The ESC does not read serial while it runs and the watchdog is not active, so switching off the supply is the only stop. Commands typed during the sweep are not discarded: they wait in a buffer and run when the sweep ends.
+- **It must run unloaded.** The search assumes a free-spinning motor, and with the crank on the linkage would be driven at up to 7 Hz.
+- **A power cycle resets Studio changes.** Gains, limits and modes go back to the firmware defaults, which is what autocal expects. This is why the procedure starts with one.
+- **Reflashing erases the table but not the pin.** After a reflash `K` reports `E=0`. Run `A1000` again; `Zp` is harmless to repeat.
+- **Above 1000 rad/s the table is not calibrated.** The firmware still accepts higher velocity targets and keeps using roughly the 1000 rad/s offset, which wastes current.
+- **If the encoder, magnet or motor mount is disturbed**, the pinned zero is no longer valid. Send `Zu`, power-cycle, then repeat the whole procedure.
+
 ## External documentation
 
 - [SimpleFOC communication](https://docs.simplefoc.com/communication)

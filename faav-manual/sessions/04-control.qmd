@@ -68,6 +68,8 @@ This is a high-level summary of [the SimpleFOC communication docs](https://docs.
 | `ME` | Enable the driver. `ME1` energises the phases, `ME0` switches them off and the motor coasts |
 | `MC` | Motion control type. `MC0` torque, `MC1` velocity, `MC2` angle |
 | `MLC` | Current limit, in amps |
+| `A1000` | Run autocal up to 1000 rad/s - see [Calibration](#high-speed-calibration) |
+| `Z` | Sensor alignment: `Zc` checks the sensor, `Zp` pins the alignment, `Zu` unpins it |
 
 The `M` prefix is the motor command, and the letters after it walk down into its settings - `MC` is the motor's *control* type, `MLC` the motor's *limit* on *current*. That is why full configuration is just `M` on its own.
 
@@ -128,10 +130,6 @@ Report rise time, overshoot and any steady-state error read off the plot.
 With the output held there is no back-EMF and no mechanical work, so all the electrical power goes into the windings. Apply the torque step in bursts of a few seconds and let the motor cool between attempts if needed.
 :::
 
-## Calibration
-
-We'd like to also make sure that we have the right **motor parameters** for running at high speeds (above 400 rad/s). To this, we will follow the commissioning instrutions in the firmware above. Do this with your TA. Run autocal until 1000 rad/s.
-
 ## Why we use an ESC that we reprogram
 
 ### Why low speed is the hard part
@@ -140,7 +138,25 @@ Regular drone ESCs start **losing synchronisation at low speed**, which is exact
 
 ### Why high speed is the hard part (going beyond 600 rad/s)
 
-Two issues limit speed: the micro-controller loop rate, and delays from the rotation sensor. Using SPI at 10 MHz and an AS5047P sensor rated for 28kRPM speeds are the required hardware changes that improves on delay. But at very high speeds, sensor lag still becomes the binding constraint, and shows up as high current draw and noise. We need to update the sensor electrical angle offset as a function of speed. Compensating sensor lag as speed increases is necessary to go above 600 rad/s without wasting current. This is automated by ramping through the speeds and minimising phase current. This [SimpleFOC forum thread](https://community.simplefoc.com/t/challenges-going-faster-than-certain-rpm/1688/39) is useful on the topic.
+Two issues limit speed: the micro-controller loop rate, and delays from the rotation sensor. Using SPI at 10 MHz and an AS5047P sensor rated for 28kRPM speeds are the required hardware changes that improves on delay. But at very high speeds, sensor lag still becomes the binding constraint, and shows up as high current draw and noise. We need to update the sensor electrical angle offset as a function of speed. Compensating sensor lag as speed increases is necessary to go above 600 rad/s without wasting current. This [SimpleFOC forum thread](https://community.simplefoc.com/t/challenges-going-faster-than-certain-rpm/1688/39) is useful on the topic.
+
+## Calibration, running above 1 Hz / 150 rad/s {#high-speed-calibration}
+
+At high speed the rotor moves on between the encoder reading and the PWM update, which wastes current as heat. **Autocal** measures the correction: it spins the unloaded motor from 100 to 1000 rad/s (about 7 Hz at the gearbox output) and stores the result in the ESC. Reflashing erases it, so run autocal again after every reflash.
+
+1.  **Remove the crankshaft** (the reduction can stay on) and clamp the assembly down.
+2.  Power from the **bench supply**, 16 V with a 5 A limit. Switch it off and on again for a clean boot.
+3.  Send `Zc`. Expect `ZCHK:OK`. If not, stop and go back to the electronics check.
+4.  Send `Zp`. Expect `ZPIN:OK`.
+5.  Send `A1000` and wait about a minute for `AUTOCAL:OK E`. Never send `A` on its own: it sweeps to 2500 rad/s.
+
+::: callout-warning
+## Autocal cannot be interrupted
+
+No command stops the sweep. **Switch off the supply** if something goes wrong, and do not type anything while it runs.
+:::
+
+Afterwards, do not command more than 1000 rad/s. If autocal ends on anything other than `AUTOCAL:OK E`, see [Autocal details and debugging](/reference/software.qmd#autocal).
 
 ::: callout-note
 ## Checkpoint

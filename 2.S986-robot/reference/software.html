@@ -553,7 +553,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#esc" id="toc-esc" class="nav-link active" data-scroll-target="#esc">ESC</a></li>
+  <li><a href="#esc" id="toc-esc" class="nav-link active" data-scroll-target="#esc">ESC</a>
+  <ul class="collapse">
+  <li><a href="#autocal" id="toc-autocal" class="nav-link" data-scroll-target="#autocal">Autocal details</a></li>
+  </ul></li>
   <li><a href="#external-documentation" id="toc-external-documentation" class="nav-link" data-scroll-target="#external-documentation">External documentation</a></li>
   </ul>
 </nav>
@@ -589,6 +592,130 @@ ul.task-list li input[type="checkbox"] {
 <li>Old EPFL code for NRF52: <a href="https://github.com/MIT-AURA-Lab/FAAV-Seeeduino">FAAV-Seeeduino</a></li>
 <li>Old MIT code for NRF52/ESP32: <a href="https://github.com/MIT-AURA-Lab/FAAV-AUK">FAAV-AUK</a></li>
 </ul>
+<section id="autocal" class="level3">
+<h3 class="anchored" data-anchor-id="autocal">Autocal details</h3>
+<p>The short procedure is in <a href="../sessions/04-control.html#high-speed-calibration">Module 4</a>. This section explains what each step does and what to do when it fails.</p>
+<section id="what-it-does" class="level4">
+<h4 class="anchored" data-anchor-id="what-it-does">What it does</h4>
+<p>The delay between reading the encoder and updating the PWM is fixed, so the angle error it causes grows with speed. Autocal steps the motor through 100, 200, … rad/s and, at each speed, searches for the angle offset that minimises the d-axis current (the part of the current that makes heat instead of torque). The result is a lookup table (LUT) of offset against speed, saved to the ESC’s flash.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Zc</code></td>
+<td>Sensor check. Sweeps the rotor about 50° forward and back (about 2 s) and replies <code>ZCHK:OK est. pp=7.0x</code>. The number should be close to 7, the pole-pair count</td>
+</tr>
+<tr class="even">
+<td><code>Zp</code></td>
+<td>Pin the alignment: store the electrical zero found at this boot so later boots reuse it. The LUT is measured relative to this zero</td>
+</tr>
+<tr class="odd">
+<td><code>Zu</code></td>
+<td>Unpin. The next boot measures the alignment again</td>
+</tr>
+<tr class="even">
+<td><code>A1000</code></td>
+<td>Run autocal up to 1000 rad/s at the motor. <code>A</code> alone sweeps the full table, to 2500 rad/s</td>
+</tr>
+<tr class="odd">
+<td><code>K</code></td>
+<td>Report stored tables. After a good run: <code>LUT V=0 Vmax=0 E=1 Emax=1000</code></td>
+</tr>
+<tr class="even">
+<td><code>GE</code></td>
+<td>Print the stored table, one <code>LUTVAL</code> line per 100 rad/s</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="what-a-good-run-looks-like" class="level4">
+<h4 class="anchored" data-anchor-id="what-a-good-run-looks-like">What a good run looks like</h4>
+<p>One line per speed, then the result (the angles here are only an illustration):</p>
+<pre><code>CAL:OBJ id
+CAL:STEP 1/10 speed=100 angle=0.0512
+CAL:STEP 2/10 speed=200 angle=0.1031
+...
+CAL:STEP 10/10 speed=1000 angle=0.5148
+AUTOCAL:OK E</code></pre>
+<p>The <code>angle</code> values should change smoothly and almost linearly with speed. On the reference board that is about 0.05 rad per 100 rad/s, so about 0.5 rad at 1000 rad/s. If a value jumps or the sequence zig-zags, run <code>A1000</code> again.</p>
+<p>To confirm the table was stored, power-cycle the ESC and send <code>K</code>. Keep a copy of the <code>GE</code> output, together with the loop frequency from <code>F</code>, in your lab notes.</p>
+</section>
+<section id="when-it-fails" class="level4">
+<h4 class="anchored" data-anchor-id="when-it-fails">When it fails</h4>
+<table class="caption-top table">
+<caption>What autocal prints when it ends</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 37%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Last line printed</th>
+<th>What it means</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ZCHK:FAIL</code> or <code>ZCHK:ERR not ready</code> (from <code>Zc</code>)</td>
+<td>The sensor did not follow the rotor, or the ESC failed to start</td>
+<td>Do not run autocal. Check the encoder wiring and the magnet</td>
+</tr>
+<tr class="even">
+<td><code>CAL:FAIL ...</code> then <code>AUTOCAL:ERR speed</code></td>
+<td>The motor did not reach the speed of that step. Nothing was saved</td>
+<td>Check the supply is at 16 V and not in current limit, the crank is off and nothing rubs. Run again</td>
+</tr>
+<tr class="odd">
+<td><code>AUTOCAL:ERR mode</code></td>
+<td>The torque control mode was changed in Studio</td>
+<td>Power-cycle the ESC and run again without touching the torque mode</td>
+</tr>
+<tr class="even">
+<td><code>AUTOCAL:OK V</code></td>
+<td>The torque control mode was changed, and the wrong table was calibrated</td>
+<td>Power-cycle the ESC and run again</td>
+</tr>
+<tr class="odd">
+<td><code>AUTOCAL:ERR save</code></td>
+<td>The write to flash failed</td>
+<td>Run again. If it repeats, tell an instructor</td>
+</tr>
+<tr class="even">
+<td><code>AUTOCAL:ERR cap</code></td>
+<td>The number after <code>A</code> was below 100</td>
+<td>Send <code>A1000</code></td>
+</tr>
+<tr class="odd">
+<td>Nothing at all</td>
+<td>The ESC is not receiving</td>
+<td>Check <code>L1</code> lights the LED, then check the Seeeduino relay</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="things-to-know" class="level4">
+<h4 class="anchored" data-anchor-id="things-to-know">Things to know</h4>
+<ul>
+<li><strong>The sweep cannot be interrupted.</strong> The ESC does not read serial while it runs and the watchdog is not active, so switching off the supply is the only stop. Commands typed during the sweep are not discarded: they wait in a buffer and run when the sweep ends.</li>
+<li><strong>It must run unloaded.</strong> The search assumes a free-spinning motor, and with the crank on the linkage would be driven at up to 7 Hz.</li>
+<li><strong>A power cycle resets Studio changes.</strong> Gains, limits and modes go back to the firmware defaults, which is what autocal expects. This is why the procedure starts with one.</li>
+<li><strong>Reflashing erases the table but not the pin.</strong> After a reflash <code>K</code> reports <code>E=0</code>. Run <code>A1000</code> again; <code>Zp</code> is harmless to repeat.</li>
+<li><strong>Above 1000 rad/s the table is not calibrated.</strong> The firmware still accepts higher velocity targets and keeps using roughly the 1000 rad/s offset, which wastes current.</li>
+<li><strong>If the encoder, magnet or motor mount is disturbed</strong>, the pinned zero is no longer valid. Send <code>Zu</code>, power-cycle, then repeat the whole procedure.</li>
+</ul>
+</section>
+</section>
 </section>
 <section id="external-documentation" class="level2">
 <h2 class="anchored" data-anchor-id="external-documentation">External documentation</h2>

@@ -40,7 +40,7 @@ BLE runs at 2.4 GHz, which water absorbs within a few centimetres: **the link dr
 
 The phone or laptop only *starts* the run. Two safety systems: the firmware caps the run duration, and the ESC watchdog from [Module 4](04-control.qmd) zeroes the target if the flight controller stops sending one for 1 s, so even a firmware crash stops the motor.
 
-### Writing the firmware with Claude
+### Writing the firmware with Claude {#wireless-firmware}
 
 This is a good job to hand to an AI assistant: the BLE boilerplate is long and well documented. Use the one below as a starting point, and paste your current sketch from [Module 4](04-control.qmd) at the end so that the AI builds on it instead of starting over.
 

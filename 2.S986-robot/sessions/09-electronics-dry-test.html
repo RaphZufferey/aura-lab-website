@@ -562,7 +562,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#wireless-communication" id="toc-wireless-communication" class="nav-link" data-scroll-target="#wireless-communication">Wireless communication</a>
   <ul class="collapse">
   <li><a href="#design-for-losing-the-link" id="toc-design-for-losing-the-link" class="nav-link" data-scroll-target="#design-for-losing-the-link">Design for losing the link</a></li>
-  <li><a href="#writing-the-firmware-with-claude" id="toc-writing-the-firmware-with-claude" class="nav-link" data-scroll-target="#writing-the-firmware-with-claude">Writing the firmware with Claude</a></li>
+  <li><a href="#wireless-firmware" id="toc-wireless-firmware" class="nav-link" data-scroll-target="#wireless-firmware">Writing the firmware with Claude</a></li>
   </ul></li>
   <li><a href="#dry-testing" id="toc-dry-testing" class="nav-link" data-scroll-target="#dry-testing">Dry testing</a></li>
   </ul>
@@ -646,8 +646,8 @@ Figure&nbsp;1: The Seeed XIAO nRF52840 flight controller.
 </ol>
 <p>The phone or laptop only <em>starts</em> the run. Two safety systems: the firmware caps the run duration, and the ESC watchdog from <a href="../sessions/04-control.html">Module 4</a> zeroes the target if the flight controller stops sending one for 1 s, so even a firmware crash stops the motor.</p>
 </section>
-<section id="writing-the-firmware-with-claude" class="level3">
-<h3 class="anchored" data-anchor-id="writing-the-firmware-with-claude">Writing the firmware with Claude</h3>
+<section id="wireless-firmware" class="level3">
+<h3 class="anchored" data-anchor-id="wireless-firmware">Writing the firmware with Claude</h3>
 <p>This is a good job to hand to an AI assistant: the BLE boilerplate is long and well documented. Use the one below as a starting point, and paste your current sketch from <a href="../sessions/04-control.html">Module 4</a> at the end so that the AI builds on it instead of starting over.</p>
 <pre class="text"><code>I'm building a flapping-wing robot. Write Arduino firmware for its flight
 controller that runs a timed flapping sequence, started over Bluetooth Low

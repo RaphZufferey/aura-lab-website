@@ -78,7 +78,7 @@ The battery's 24 AWG wires are re-crimped in two sealed three-pin connectors (@f
 - **Black** connector plugged into the robot.
 - **Red** connector closed with its **waterproof cap**. Never put the robot in the water with it open: the balance pins sit at different voltages, and through the water they corrode and slowly drain the cells.
 
-### Charging
+### Charging {#charging}
 
 - Use the **custom charging cables** - the charger's standard plugs do not fit these connectors.
 - Plug the **red** connector **first**, then the black. The other way round, the charger reports an error.
@@ -90,7 +90,7 @@ The battery's 24 AWG wires are re-crimped in two sealed three-pin connectors (@f
 That is 13.2 V for the whole pack, and below it the cells are damaged for good. **Before every test, measure the voltage with a battery tester** - every cell, not just the pack total, since one weak cell can hide behind three good ones.
 :::
 
-## Waterproof connectors
+## Waterproof connectors {#waterproof-connectors}
 
 Two openings have to be sealed before every immersion: the battery's red connector and the flight controller's USB-C port.
 

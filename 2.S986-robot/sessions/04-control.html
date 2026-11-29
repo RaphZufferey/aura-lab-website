@@ -569,12 +569,12 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#record-how-it-responds-to-a-step-change" id="toc-record-how-it-responds-to-a-step-change" class="nav-link" data-scroll-target="#record-how-it-responds-to-a-step-change">Record how it responds to a step change:</a></li>
   </ul></li>
-  <li><a href="#calibration" id="toc-calibration" class="nav-link" data-scroll-target="#calibration">Calibration</a></li>
   <li><a href="#why-we-use-an-esc-that-we-reprogram" id="toc-why-we-use-an-esc-that-we-reprogram" class="nav-link" data-scroll-target="#why-we-use-an-esc-that-we-reprogram">Why we use an ESC that we reprogram</a>
   <ul class="collapse">
   <li><a href="#why-low-speed-is-the-hard-part" id="toc-why-low-speed-is-the-hard-part" class="nav-link" data-scroll-target="#why-low-speed-is-the-hard-part">Why low speed is the hard part</a></li>
   <li><a href="#why-high-speed-is-the-hard-part-going-beyond-600-rads" id="toc-why-high-speed-is-the-hard-part-going-beyond-600-rads" class="nav-link" data-scroll-target="#why-high-speed-is-the-hard-part-going-beyond-600-rads">Why high speed is the hard part (going beyond 600 rad/s)</a></li>
   </ul></li>
+  <li><a href="#high-speed-calibration" id="toc-high-speed-calibration" class="nav-link" data-scroll-target="#high-speed-calibration">Calibration, running above 1 Hz / 150 rad/s</a></li>
   </ul>
 </nav>
     </div>
@@ -693,10 +693,6 @@ On this robot the ESC’s own micro-USB serial is gone - those pins were repurpo
 <h2 class="anchored" data-anchor-id="commanding-and-monitoring-the-esc">Commanding and monitoring the ESC</h2>
 <p>This is a high-level summary of <a href="https://docs.simplefoc.com/communication">the SimpleFOC communication docs</a>. The ESC is driven through the <strong>commander</strong>, a practical interface for setting and getting values (<a href="https://docs.simplefoc.com/commander_motor">instructions</a>). Ask the commander for available commands with <code>?</code>. Commands available:</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Command</th>
@@ -739,6 +735,14 @@ On this robot the ESC’s own micro-USB serial is gone - those pins were repurpo
 <tr class="odd">
 <td><code>MLC</code></td>
 <td>Current limit, in amps</td>
+</tr>
+<tr class="even">
+<td><code>A1000</code></td>
+<td>Run autocal up to 1000 rad/s - see <a href="#high-speed-calibration">Calibration</a></td>
+</tr>
+<tr class="odd">
+<td><code>Z</code></td>
+<td>Sensor alignment: <code>Zc</code> checks the sensor, <code>Zp</code> pins the alignment, <code>Zu</code> unpins it</td>
 </tr>
 </tbody>
 </table>
@@ -818,10 +822,6 @@ Figure&nbsp;2: The cascaded controller. Desired angle enters on the left. The an
 </div>
 </section>
 </section>
-<section id="calibration" class="level2">
-<h2 class="anchored" data-anchor-id="calibration">Calibration</h2>
-<p>We’d like to also make sure that we have the right <strong>motor parameters</strong> for running at high speeds (above 400 rad/s). To this, we will follow the commissioning instrutions in the firmware above. Do this with your TA. Run autocal until 1000 rad/s.</p>
-</section>
 <section id="why-we-use-an-esc-that-we-reprogram" class="level2">
 <h2 class="anchored" data-anchor-id="why-we-use-an-esc-that-we-reprogram">Why we use an ESC that we reprogram</h2>
 <section id="why-low-speed-is-the-hard-part" class="level3">
@@ -830,7 +830,33 @@ Figure&nbsp;2: The cascaded controller. Desired angle enters on the left. The an
 </section>
 <section id="why-high-speed-is-the-hard-part-going-beyond-600-rads" class="level3">
 <h3 class="anchored" data-anchor-id="why-high-speed-is-the-hard-part-going-beyond-600-rads">Why high speed is the hard part (going beyond 600 rad/s)</h3>
-<p>Two issues limit speed: the micro-controller loop rate, and delays from the rotation sensor. Using SPI at 10 MHz and an AS5047P sensor rated for 28kRPM speeds are the required hardware changes that improves on delay. But at very high speeds, sensor lag still becomes the binding constraint, and shows up as high current draw and noise. We need to update the sensor electrical angle offset as a function of speed. Compensating sensor lag as speed increases is necessary to go above 600 rad/s without wasting current. This is automated by ramping through the speeds and minimising phase current. This <a href="https://community.simplefoc.com/t/challenges-going-faster-than-certain-rpm/1688/39">SimpleFOC forum thread</a> is useful on the topic.</p>
+<p>Two issues limit speed: the micro-controller loop rate, and delays from the rotation sensor. Using SPI at 10 MHz and an AS5047P sensor rated for 28kRPM speeds are the required hardware changes that improves on delay. But at very high speeds, sensor lag still becomes the binding constraint, and shows up as high current draw and noise. We need to update the sensor electrical angle offset as a function of speed. Compensating sensor lag as speed increases is necessary to go above 600 rad/s without wasting current. This <a href="https://community.simplefoc.com/t/challenges-going-faster-than-certain-rpm/1688/39">SimpleFOC forum thread</a> is useful on the topic.</p>
+</section>
+</section>
+<section id="high-speed-calibration" class="level2">
+<h2 class="anchored" data-anchor-id="high-speed-calibration">Calibration, running above 1 Hz / 150 rad/s</h2>
+<p>At high speed the rotor moves on between the encoder reading and the PWM update, which wastes current as heat. <strong>Autocal</strong> measures the correction: it spins the unloaded motor from 100 to 1000 rad/s (about 7 Hz at the gearbox output) and stores the result in the ESC. Reflashing erases it, so run autocal again after every reflash.</p>
+<ol type="1">
+<li><strong>Remove the crankshaft</strong> (the reduction can stay on) and clamp the assembly down.</li>
+<li>Power from the <strong>bench supply</strong>, 16 V with a 5 A limit. Switch it off and on again for a clean boot.</li>
+<li>Send <code>Zc</code>. Expect <code>ZCHK:OK</code>. If not, stop and go back to the electronics check.</li>
+<li>Send <code>Zp</code>. Expect <code>ZPIN:OK</code>.</li>
+<li>Send <code>A1000</code> and wait about a minute for <code>AUTOCAL:OK E</code>. Never send <code>A</code> on its own: it sweeps to 2500 rad/s.</li>
+</ol>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Autocal cannot be interrupted
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>No command stops the sweep. <strong>Switch off the supply</strong> if something goes wrong, and do not type anything while it runs.</p>
+</div>
+</div>
+<p>Afterwards, do not command more than 1000 rad/s. If autocal ends on anything other than <code>AUTOCAL:OK E</code>, see <a href="../reference/software.html#autocal">Autocal details and debugging</a>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -846,7 +872,6 @@ Figure&nbsp;2: The cascaded controller. Desired angle enters on the left. The an
 </div>
 
 
-</section>
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->

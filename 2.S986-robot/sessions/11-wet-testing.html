@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -561,7 +596,10 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#pre-immersion-flight-checks" id="toc-pre-immersion-flight-checks" class="nav-link" data-scroll-target="#pre-immersion-flight-checks">Pre-immersion flight checks</a></li>
   <li><a href="#after-immersion" id="toc-after-immersion" class="nav-link" data-scroll-target="#after-immersion">After immersion</a></li>
   <li><a href="#the-tank" id="toc-the-tank" class="nav-link" data-scroll-target="#the-tank">The tank and tracking system</a></li>
-  <li><a href="#what-data-your-robot-should-log" id="toc-what-data-your-robot-should-log" class="nav-link" data-scroll-target="#what-data-your-robot-should-log">What data your robot should log</a></li>
+  <li><a href="#what-data-your-robot-should-log" id="toc-what-data-your-robot-should-log" class="nav-link" data-scroll-target="#what-data-your-robot-should-log">What data your robot should log</a>
+  <ul class="collapse">
+  <li><a href="#esc-logging" id="toc-esc-logging" class="nav-link" data-scroll-target="#esc-logging">Getting power and flapping frequency from the ESC</a></li>
+  </ul></li>
   <li><a href="#robot-trim" id="toc-robot-trim" class="nav-link" data-scroll-target="#robot-trim">Robot trim</a></li>
   <li><a href="#cost-of-transport" id="toc-cost-of-transport" class="nav-link" data-scroll-target="#cost-of-transport">Cost of transport</a></li>
   </ul>
@@ -619,6 +657,7 @@ ul.task-list li input[type="checkbox"] {
 <li><label><input type="checkbox">Red charging connector closed.</label></li>
 <li><label><input type="checkbox">USB-C port sealed.</label></li>
 <li><label><input type="checkbox">Watchdog enabled on the ESC (<code>W</code>) - target drops to zero if commands stop</label></li>
+<li><label><input type="checkbox">Set the current limit (MLC) = 6</label></li>
 </ul>
 </section>
 <section id="after-immersion" class="level2">
@@ -710,6 +749,47 @@ Figure&nbsp;1: The AURA Lab tank. The rail and gantry run the length of the near
 <p>A brownout, a watchdog reset, or an accidental disconnect takes the whole run with it. Broadcast the data before changing the battery, not after - and if a run is expensive to repeat, write it to flash instead.</p>
 </div>
 </div>
+<section id="esc-logging" class="level3">
+<h3 class="anchored" data-anchor-id="esc-logging">Getting power and flapping frequency from the ESC</h3>
+<p>The ESC already measures what you need. Two commands over Serial1 return it:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Reply</th>
+<th>What to keep</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>B</code></td>
+<td><code>IBUS:0.84 IT=0.94 Vbus=15.91 Id=... N=1987</code></td>
+<td><code>IT</code>, the battery current in A, and <code>Vbus</code>, the battery voltage in V</td>
+</tr>
+<tr class="even">
+<td><code>S</code></td>
+<td><code>A152.31</code> then <code>V398.20</code> on the next line</td>
+<td><code>V</code>, the motor velocity in rad/s</td>
+</tr>
+</tbody>
+</table>
+<p><code>B</code> returns the <strong>average since the previous <code>B</code></strong>, so polling it at a steady rate (10 Hz is plenty) loses nothing between samples. Send one <code>B</code> at the start of the run and throw the reply away, to clear the average.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Serial1<span class="op">.</span>println<span class="op">(</span><span class="st">"B"</span><span class="op">);</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>String b <span class="op">=</span> Serial1<span class="op">.</span>readStringUntil<span class="op">(</span><span class="ch">'</span><span class="sc">\n</span><span class="ch">'</span><span class="op">);</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> current <span class="op">=</span> b<span class="op">.</span>substring<span class="op">(</span>b<span class="op">.</span>indexOf<span class="op">(</span><span class="st">"IT="</span><span class="op">)</span> <span class="op">+</span> <span class="dv">3</span><span class="op">).</span>toFloat<span class="op">();</span>     <span class="co">// [A]</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> voltage <span class="op">=</span> b<span class="op">.</span>substring<span class="op">(</span>b<span class="op">.</span>indexOf<span class="op">(</span><span class="st">"Vbus="</span><span class="op">)</span> <span class="op">+</span> <span class="dv">5</span><span class="op">).</span>toFloat<span class="op">();</span>   <span class="co">// [V]</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>Serial1<span class="op">.</span>println<span class="op">(</span><span class="st">"S"</span><span class="op">);</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>Serial1<span class="op">.</span>readStringUntil<span class="op">(</span><span class="ch">'</span><span class="sc">\n</span><span class="ch">'</span><span class="op">);</span>                                   <span class="co">// angle line, not needed</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> velocity <span class="op">=</span> Serial1<span class="op">.</span>readStringUntil<span class="op">(</span><span class="ch">'</span><span class="sc">\n</span><span class="ch">'</span><span class="op">).</span>substring<span class="op">(</span><span class="dv">1</span><span class="op">).</span>toFloat<span class="op">();</span>   <span class="co">// [rad/s] at the motor</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Power is <code>voltage * current</code>, and the flapping frequency is <code>velocity / 23.04 / TWO_PI</code>. Sending a new target also makes the ESC print a line, so in your own code skip any reply that does not start with <code>IBUS:</code> or <code>V</code>.</p>
+<p>Check <code>Vbus</code> once against the bench supply’s display before trusting it. The ESC’s voltage sensing is not calibrated per board, and a reading of exactly 16.00 means it is not measuring at all.</p>
+</section>
 </section>
 <section id="robot-trim" class="level2">
 <h2 class="anchored" data-anchor-id="robot-trim">Robot trim</h2>
@@ -729,7 +809,7 @@ Figure&nbsp;1: The AURA Lab tank. The rail and gantry run the length of the near
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A completed underwater run with power logged and successfully retrieved over BLE, no water ingress on inspection afterwards, and a cost-of-transport figure computed as on the <a href="../reference/cost-of-transport.html">Cost of transport</a> page, with the camera-derived speed.</p>
+<p>A completed underwater run with power logged and successfully retrieved over BLE, no water ingress on inspection afterwards, and a cost-of-transport figure computed as on the <a href="../reference/cost-of-transport.html">Cost of transport</a> page.</p>
 </div>
 </div>
 

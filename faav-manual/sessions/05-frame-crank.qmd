@@ -91,7 +91,7 @@ Press the last shaft (C) through the right wing gear, with the link in place. In
 
 An offset of **1 mm** is sufficient to destroy the crank-link in a few strokes. Use spacer or even reprint parts if it is not the case.
 
-![Transmission, top view](/Fig/transmissiontopview.jpg){alt="Transmission, top view" fig-align="center" width="40%"}
+![Transmission, top view](/Fig/transmissiontopview.jpg){fig-align="center" width="40%"}
 :::
 
 ## Mount the right wing

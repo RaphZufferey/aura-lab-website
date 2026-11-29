@@ -4,7 +4,7 @@
     "href": "sessions/12-competition.html",
     "title": "Module 12 — Competition",
     "section": "",
-    "text": "Robots are scored in two categories: most efficient and fastest.",
+    "text": "Bring\nRobot with self-sensing power recording\n\n\nCharge\nBattery pack\n\n\nPre-record\nA video of your robot swimming in case everything fails\n\n\nPrepare\nA 1 slide summary of your robot that we will put up on the screen",
     "crumbs": [
       "Overview",
       "Build modules",
@@ -12,11 +12,11 @@
     ]
   },
   {
-    "objectID": "sessions/12-competition.html#summary",
-    "href": "sessions/12-competition.html#summary",
+    "objectID": "sessions/12-competition.html#requirements-for-the-day",
+    "href": "sessions/12-competition.html#requirements-for-the-day",
     "title": "Module 12 — Competition",
     "section": "",
-    "text": "Robots are scored in two categories: most efficient and fastest.",
+    "text": "Bring\nRobot with self-sensing power recording\n\n\nCharge\nBattery pack\n\n\nPre-record\nA video of your robot swimming in case everything fails\n\n\nPrepare\nA 1 slide summary of your robot that we will put up on the screen",
     "crumbs": [
       "Overview",
       "Build modules",
@@ -24,11 +24,11 @@
     ]
   },
   {
-    "objectID": "sessions/12-competition.html#the-competition-rules",
-    "href": "sessions/12-competition.html#the-competition-rules",
+    "objectID": "sessions/12-competition.html#useful-links-at-this-point",
+    "href": "sessions/12-competition.html#useful-links-at-this-point",
     "title": "Module 12 — Competition",
-    "section": "The competition rules",
-    "text": "The competition rules",
+    "section": "Useful links at this point",
+    "text": "Useful links at this point\n\nWaterproof connections\nFlapping at high speed (i.e. above 1 Hz)\nBattery charging\nWireless control and data logging on the robot",
     "crumbs": [
       "Overview",
       "Build modules",
@@ -36,23 +36,11 @@
     ]
   },
   {
-    "objectID": "sessions/12-competition.html#requirements",
-    "href": "sessions/12-competition.html#requirements",
+    "objectID": "sessions/12-competition.html#the-competition-day",
+    "href": "sessions/12-competition.html#the-competition-day",
     "title": "Module 12 — Competition",
-    "section": "Requirements",
-    "text": "Requirements\n\n\n\n\n\n\n\nBring\nRobot, spare crank–linkage shaft, spare wing, charged packs, the logged cost-of-transport data\n\n\n\n\n\n\n\n\n\nImportantTBC\n\n\n\nCompetition format is course material, not in the manufacturing guide. Needed:\n\nCourse layout and run rules for each category\nHow cost of transport is computed and normalised across teams with different masses\nNumber of attempts, and repair rules between attempts\nHow the competition contributes to the grade\nWhat happens to robots afterwards",
-    "crumbs": [
-      "Overview",
-      "Build modules",
-      "Module 12 --- Competition"
-    ]
-  },
-  {
-    "objectID": "sessions/12-competition.html#feedback",
-    "href": "sessions/12-competition.html#feedback",
-    "title": "Module 12 — Competition",
-    "section": "Feedback",
-    "text": "Feedback\nThe final module is a recap and feedback round. This manual is rebuilt each year from what students report -if something in it cost time, say so. Corrections made during this semester are listed in the Changelog.",
+    "section": "The competition day",
+    "text": "The competition day\nEach team gets 10 minutes, unlimited swim attempts. We start with a 1 minute summary with your background slide on how your robot works. You are free to modify / repair robot between runs. You may use one additional battery.\nFor each swim attempt, you should log:\n\nExternally tracked absolute velocity. We will help with this.\nProprioceptive sensing of flapping frequency, bus voltage and current. Don’t forget to recover the data after each run / at the end of the runs - depending on how you implemented it.\n\n\nData\nVelocity will be averaged only in the blue Data capture zone below (we will discart the start and finish). Absolute velocity will be recorded and averaged.\nAs soon as you are done with your part of the competition, submit your average tracking voltage and current for each run on our online spreadsheet. Discart the first few flapping cycles to only average on steady-state data.\nMake sure to take photos of your robot for the final report!\n\n\n\n\n\n\nTipAwards\n\n\n\n\nMost efficient - lowest cost of transport\nFastest - highest externally tracked swimming speed\nMost novel robot - judges will decide\nMost scientifically insightful robot - judges will decide\n\n\n\n\n\n\n\n\n\nFigure 1: The competition arena. Launch the robot by hand, at mid-depth or on the surface only. The ceiling camera tracks its position through the data capture zone, the robot records its own power, and the run is recorded on the PC at the far left.",
     "crumbs": [
       "Overview",
       "Build modules",
@@ -412,7 +400,7 @@
     "href": "sessions/04-control.html#commanding-and-monitoring-the-esc",
     "title": "Module 4 — Closed-loop control and tuning",
     "section": "Commanding and monitoring the ESC",
-    "text": "Commanding and monitoring the ESC\nThis is a high-level summary of the SimpleFOC communication docs. The ESC is driven through the commander, a practical interface for setting and getting values (instructions). Ask the commander for available commands with ?. Commands available:\n\n\n\n\n\n\n\nCommand\nEffect\n\n\n\n\nM\nFull motor configuration\n\n\nF\nGet the main loop frequency\n\n\nL\nTurn the onboard LED on and off (useful as a comms check)\n\n\nT\nSet the target value - rad, rad/s or N/m depending on control mode\n\n\nS\nGet current angle and velocity\n\n\nW\nWatchdog on/off. If no new target arrives for 1 s, target is set to zero. On by default\n\n\nME\nEnable the driver. ME1 energises the phases, ME0 switches them off and the motor coasts\n\n\nMC\nMotion control type. MC0 torque, MC1 velocity, MC2 angle\n\n\nMLC\nCurrent limit, in amps\n\n\n\nThe M prefix is the motor command, and the letters after it walk down into its settings - MC is the motor’s control type, MLC the motor’s limit on current. That is why full configuration is just M on its own.\nWhen it comes to commanding from the flight controlling direction, your code shouldn’t write these directly. Instead, you should create wrapper functions such as “current_limit(value)” etc…\n\n\n\n\n\n\nWarningCareful when changing control mode\n\n\n\nT means something different in each mode, position, velocity, or torque. Sending a velocity setpoint while in torque mode will do something unintended. BE VERY CAREFUL ABOUT THIS.\n\n\n\nTasks to do:\n\nChange the motor command letter (towards the bottom in the interface) to M.\nCommander responds to ? over serial from a laptop, L toggles the onboard LED.\nThe sensor returns a plausible angle through a full manual rotation.",
+    "text": "Commanding and monitoring the ESC\nThis is a high-level summary of the SimpleFOC communication docs. The ESC is driven through the commander, a practical interface for setting and getting values (instructions). Ask the commander for available commands with ?. Commands available:\n\n\n\nCommand\nEffect\n\n\n\n\nM\nFull motor configuration\n\n\nF\nGet the main loop frequency\n\n\nL\nTurn the onboard LED on and off (useful as a comms check)\n\n\nT\nSet the target value - rad, rad/s or N/m depending on control mode\n\n\nS\nGet current angle and velocity\n\n\nW\nWatchdog on/off. If no new target arrives for 1 s, target is set to zero. On by default\n\n\nME\nEnable the driver. ME1 energises the phases, ME0 switches them off and the motor coasts\n\n\nMC\nMotion control type. MC0 torque, MC1 velocity, MC2 angle\n\n\nMLC\nCurrent limit, in amps\n\n\nA1000\nRun autocal up to 1000 rad/s - see Calibration\n\n\nZ\nSensor alignment: Zc checks the sensor, Zp pins the alignment, Zu unpins it\n\n\n\nThe M prefix is the motor command, and the letters after it walk down into its settings - MC is the motor’s control type, MLC the motor’s limit on current. That is why full configuration is just M on its own.\nWhen it comes to commanding from the flight controlling direction, your code shouldn’t write these directly. Instead, you should create wrapper functions such as “current_limit(value)” etc…\n\n\n\n\n\n\nWarningCareful when changing control mode\n\n\n\nT means something different in each mode, position, velocity, or torque. Sending a velocity setpoint while in torque mode will do something unintended. BE VERY CAREFUL ABOUT THIS.\n\n\n\nTasks to do:\n\nChange the motor command letter (towards the bottom in the interface) to M.\nCommander responds to ? over serial from a laptop, L toggles the onboard LED.\nThe sensor returns a plausible angle through a full manual rotation.",
     "crumbs": [
       "Overview",
       "Build modules",
@@ -432,11 +420,11 @@
     ]
   },
   {
-    "objectID": "sessions/04-control.html#calibration",
-    "href": "sessions/04-control.html#calibration",
+    "objectID": "sessions/04-control.html#why-we-use-an-esc-that-we-reprogram",
+    "href": "sessions/04-control.html#why-we-use-an-esc-that-we-reprogram",
     "title": "Module 4 — Closed-loop control and tuning",
-    "section": "Calibration",
-    "text": "Calibration\nWe’d like to also make sure that we have the right motor parameters for running at high speeds (above 400 rad/s). To this, we will follow the commissioning instrutions in the firmware above. Do this with your TA. Run autocal until 1000 rad/s.",
+    "section": "Why we use an ESC that we reprogram",
+    "text": "Why we use an ESC that we reprogram\n\nWhy low speed is the hard part\nRegular drone ESCs start losing synchronisation at low speed, which is exactly the regime used for water propulsion. That is the reason this course uses an FOC ESC rather than a hobby unit - see Design notes.\n\n\nWhy high speed is the hard part (going beyond 600 rad/s)\nTwo issues limit speed: the micro-controller loop rate, and delays from the rotation sensor. Using SPI at 10 MHz and an AS5047P sensor rated for 28kRPM speeds are the required hardware changes that improves on delay. But at very high speeds, sensor lag still becomes the binding constraint, and shows up as high current draw and noise. We need to update the sensor electrical angle offset as a function of speed. Compensating sensor lag as speed increases is necessary to go above 600 rad/s without wasting current. This SimpleFOC forum thread is useful on the topic.",
     "crumbs": [
       "Overview",
       "Build modules",
@@ -444,11 +432,11 @@
     ]
   },
   {
-    "objectID": "sessions/04-control.html#why-we-use-an-esc-that-we-reprogram",
-    "href": "sessions/04-control.html#why-we-use-an-esc-that-we-reprogram",
+    "objectID": "sessions/04-control.html#high-speed-calibration",
+    "href": "sessions/04-control.html#high-speed-calibration",
     "title": "Module 4 — Closed-loop control and tuning",
-    "section": "Why we use an ESC that we reprogram",
-    "text": "Why we use an ESC that we reprogram\n\nWhy low speed is the hard part\nRegular drone ESCs start losing synchronisation at low speed, which is exactly the regime used for water propulsion. That is the reason this course uses an FOC ESC rather than a hobby unit - see Design notes.\n\n\nWhy high speed is the hard part (going beyond 600 rad/s)\nTwo issues limit speed: the micro-controller loop rate, and delays from the rotation sensor. Using SPI at 10 MHz and an AS5047P sensor rated for 28kRPM speeds are the required hardware changes that improves on delay. But at very high speeds, sensor lag still becomes the binding constraint, and shows up as high current draw and noise. We need to update the sensor electrical angle offset as a function of speed. Compensating sensor lag as speed increases is necessary to go above 600 rad/s without wasting current. This is automated by ramping through the speeds and minimising phase current. This SimpleFOC forum thread is useful on the topic.\n\n\n\n\n\n\nNoteCheckpoint\n\n\n\nContinuous rotation at 1 Hz, position hold against a hand disturbance, and a recorded loop frequency from F. The robot should be tuned, operating in various modes and can be commanded from the flight controller",
+    "section": "Calibration, running above 1 Hz / 150 rad/s",
+    "text": "Calibration, running above 1 Hz / 150 rad/s\nAt high speed the rotor moves on between the encoder reading and the PWM update, which wastes current as heat. Autocal measures the correction: it spins the unloaded motor from 100 to 1000 rad/s (about 7 Hz at the gearbox output) and stores the result in the ESC. Reflashing erases it, so run autocal again after every reflash.\n\nRemove the crankshaft (the reduction can stay on) and clamp the assembly down.\nPower from the bench supply, 16 V with a 5 A limit. Switch it off and on again for a clean boot.\nSend Zc. Expect ZCHK:OK. If not, stop and go back to the electronics check.\nSend Zp. Expect ZPIN:OK.\nSend A1000 and wait about a minute for AUTOCAL:OK E. Never send A on its own: it sweeps to 2500 rad/s.\n\n\n\n\n\n\n\nWarningAutocal cannot be interrupted\n\n\n\nNo command stops the sweep. Switch off the supply if something goes wrong, and do not type anything while it runs.\n\n\nAfterwards, do not command more than 1000 rad/s. If autocal ends on anything other than AUTOCAL:OK E, see Autocal details and debugging.\n\n\n\n\n\n\nNoteCheckpoint\n\n\n\nContinuous rotation at 1 Hz, position hold against a hand disturbance, and a recorded loop frequency from F. The robot should be tuned, operating in various modes and can be commanded from the flight controller",
     "crumbs": [
       "Overview",
       "Build modules",
@@ -568,7 +556,7 @@
     "href": "reference/software.html",
     "title": "Software",
     "section": "",
-    "text": "Code for the B-G431B-ESC1 motor controller using the SimpleFOC library: FAAV-G431-ESC. You need access to the github folder.\nOutdated versions, kept for reference:\n\nOld EPFL code for NRF52: FAAV-Seeeduino\nOld MIT code for NRF52/ESP32: FAAV-AUK",
+    "text": "Code for the B-G431B-ESC1 motor controller using the SimpleFOC library: FAAV-G431-ESC. You need access to the github folder.\nOutdated versions, kept for reference:\n\nOld EPFL code for NRF52: FAAV-Seeeduino\nOld MIT code for NRF52/ESP32: FAAV-AUK\n\n\n\nThe short procedure is in Module 4. This section explains what each step does and what to do when it fails.\n\n\nThe delay between reading the encoder and updating the PWM is fixed, so the angle error it causes grows with speed. Autocal steps the motor through 100, 200, … rad/s and, at each speed, searches for the angle offset that minimises the d-axis current (the part of the current that makes heat instead of torque). The result is a lookup table (LUT) of offset against speed, saved to the ESC’s flash.\n\n\n\n\n\n\n\nCommand\nEffect\n\n\n\n\nZc\nSensor check. Sweeps the rotor about 50° forward and back (about 2 s) and replies ZCHK:OK est. pp=7.0x. The number should be close to 7, the pole-pair count\n\n\nZp\nPin the alignment: store the electrical zero found at this boot so later boots reuse it. The LUT is measured relative to this zero\n\n\nZu\nUnpin. The next boot measures the alignment again\n\n\nA1000\nRun autocal up to 1000 rad/s at the motor. A alone sweeps the full table, to 2500 rad/s\n\n\nK\nReport stored tables. After a good run: LUT V=0 Vmax=0 E=1 Emax=1000\n\n\nGE\nPrint the stored table, one LUTVAL line per 100 rad/s\n\n\n\n\n\n\nOne line per speed, then the result (the angles here are only an illustration):\nCAL:OBJ id\nCAL:STEP 1/10 speed=100 angle=0.0512\nCAL:STEP 2/10 speed=200 angle=0.1031\n...\nCAL:STEP 10/10 speed=1000 angle=0.5148\nAUTOCAL:OK E\nThe angle values should change smoothly and almost linearly with speed. On the reference board that is about 0.05 rad per 100 rad/s, so about 0.5 rad at 1000 rad/s. If a value jumps or the sequence zig-zags, run A1000 again.\nTo confirm the table was stored, power-cycle the ESC and send K. Keep a copy of the GE output, together with the loop frequency from F, in your lab notes.\n\n\n\n\nWhat autocal prints when it ends\n\n\n\n\n\n\n\nLast line printed\nWhat it means\nWhat to do\n\n\n\n\nZCHK:FAIL or ZCHK:ERR not ready (from Zc)\nThe sensor did not follow the rotor, or the ESC failed to start\nDo not run autocal. Check the encoder wiring and the magnet\n\n\nCAL:FAIL ... then AUTOCAL:ERR speed\nThe motor did not reach the speed of that step. Nothing was saved\nCheck the supply is at 16 V and not in current limit, the crank is off and nothing rubs. Run again\n\n\nAUTOCAL:ERR mode\nThe torque control mode was changed in Studio\nPower-cycle the ESC and run again without touching the torque mode\n\n\nAUTOCAL:OK V\nThe torque control mode was changed, and the wrong table was calibrated\nPower-cycle the ESC and run again\n\n\nAUTOCAL:ERR save\nThe write to flash failed\nRun again. If it repeats, tell an instructor\n\n\nAUTOCAL:ERR cap\nThe number after A was below 100\nSend A1000\n\n\nNothing at all\nThe ESC is not receiving\nCheck L1 lights the LED, then check the Seeeduino relay\n\n\n\n\n\n\n\nThe sweep cannot be interrupted. The ESC does not read serial while it runs and the watchdog is not active, so switching off the supply is the only stop. Commands typed during the sweep are not discarded: they wait in a buffer and run when the sweep ends.\nIt must run unloaded. The search assumes a free-spinning motor, and with the crank on the linkage would be driven at up to 7 Hz.\nA power cycle resets Studio changes. Gains, limits and modes go back to the firmware defaults, which is what autocal expects. This is why the procedure starts with one.\nReflashing erases the table but not the pin. After a reflash K reports E=0. Run A1000 again; Zp is harmless to repeat.\nAbove 1000 rad/s the table is not calibrated. The firmware still accepts higher velocity targets and keeps using roughly the 1000 rad/s offset, which wastes current.\nIf the encoder, magnet or motor mount is disturbed, the pinned zero is no longer valid. Send Zu, power-cycle, then repeat the whole procedure.",
     "crumbs": [
       "Overview",
       "Reference",
@@ -580,7 +568,7 @@
     "href": "reference/software.html#esc",
     "title": "Software",
     "section": "",
-    "text": "Code for the B-G431B-ESC1 motor controller using the SimpleFOC library: FAAV-G431-ESC. You need access to the github folder.\nOutdated versions, kept for reference:\n\nOld EPFL code for NRF52: FAAV-Seeeduino\nOld MIT code for NRF52/ESP32: FAAV-AUK",
+    "text": "Code for the B-G431B-ESC1 motor controller using the SimpleFOC library: FAAV-G431-ESC. You need access to the github folder.\nOutdated versions, kept for reference:\n\nOld EPFL code for NRF52: FAAV-Seeeduino\nOld MIT code for NRF52/ESP32: FAAV-AUK\n\n\n\nThe short procedure is in Module 4. This section explains what each step does and what to do when it fails.\n\n\nThe delay between reading the encoder and updating the PWM is fixed, so the angle error it causes grows with speed. Autocal steps the motor through 100, 200, … rad/s and, at each speed, searches for the angle offset that minimises the d-axis current (the part of the current that makes heat instead of torque). The result is a lookup table (LUT) of offset against speed, saved to the ESC’s flash.\n\n\n\n\n\n\n\nCommand\nEffect\n\n\n\n\nZc\nSensor check. Sweeps the rotor about 50° forward and back (about 2 s) and replies ZCHK:OK est. pp=7.0x. The number should be close to 7, the pole-pair count\n\n\nZp\nPin the alignment: store the electrical zero found at this boot so later boots reuse it. The LUT is measured relative to this zero\n\n\nZu\nUnpin. The next boot measures the alignment again\n\n\nA1000\nRun autocal up to 1000 rad/s at the motor. A alone sweeps the full table, to 2500 rad/s\n\n\nK\nReport stored tables. After a good run: LUT V=0 Vmax=0 E=1 Emax=1000\n\n\nGE\nPrint the stored table, one LUTVAL line per 100 rad/s\n\n\n\n\n\n\nOne line per speed, then the result (the angles here are only an illustration):\nCAL:OBJ id\nCAL:STEP 1/10 speed=100 angle=0.0512\nCAL:STEP 2/10 speed=200 angle=0.1031\n...\nCAL:STEP 10/10 speed=1000 angle=0.5148\nAUTOCAL:OK E\nThe angle values should change smoothly and almost linearly with speed. On the reference board that is about 0.05 rad per 100 rad/s, so about 0.5 rad at 1000 rad/s. If a value jumps or the sequence zig-zags, run A1000 again.\nTo confirm the table was stored, power-cycle the ESC and send K. Keep a copy of the GE output, together with the loop frequency from F, in your lab notes.\n\n\n\n\nWhat autocal prints when it ends\n\n\n\n\n\n\n\nLast line printed\nWhat it means\nWhat to do\n\n\n\n\nZCHK:FAIL or ZCHK:ERR not ready (from Zc)\nThe sensor did not follow the rotor, or the ESC failed to start\nDo not run autocal. Check the encoder wiring and the magnet\n\n\nCAL:FAIL ... then AUTOCAL:ERR speed\nThe motor did not reach the speed of that step. Nothing was saved\nCheck the supply is at 16 V and not in current limit, the crank is off and nothing rubs. Run again\n\n\nAUTOCAL:ERR mode\nThe torque control mode was changed in Studio\nPower-cycle the ESC and run again without touching the torque mode\n\n\nAUTOCAL:OK V\nThe torque control mode was changed, and the wrong table was calibrated\nPower-cycle the ESC and run again\n\n\nAUTOCAL:ERR save\nThe write to flash failed\nRun again. If it repeats, tell an instructor\n\n\nAUTOCAL:ERR cap\nThe number after A was below 100\nSend A1000\n\n\nNothing at all\nThe ESC is not receiving\nCheck L1 lights the LED, then check the Seeeduino relay\n\n\n\n\n\n\n\nThe sweep cannot be interrupted. The ESC does not read serial while it runs and the watchdog is not active, so switching off the supply is the only stop. Commands typed during the sweep are not discarded: they wait in a buffer and run when the sweep ends.\nIt must run unloaded. The search assumes a free-spinning motor, and with the crank on the linkage would be driven at up to 7 Hz.\nA power cycle resets Studio changes. Gains, limits and modes go back to the firmware defaults, which is what autocal expects. This is why the procedure starts with one.\nReflashing erases the table but not the pin. After a reflash K reports E=0. Run A1000 again; Zp is harmless to repeat.\nAbove 1000 rad/s the table is not calibrated. The firmware still accepts higher velocity targets and keeps using roughly the 1000 rad/s offset, which wastes current.\nIf the encoder, magnet or motor mount is disturbed, the pinned zero is no longer valid. Send Zu, power-cycle, then repeat the whole procedure.",
     "crumbs": [
       "Overview",
       "Reference",
@@ -1672,7 +1660,7 @@
     "href": "sessions/11-wet-testing.html#pre-immersion-flight-checks",
     "title": "Module 11 — Wet testing",
     "section": "Pre-immersion flight checks",
-    "text": "Pre-immersion flight checks\n\nRed charging connector closed.\nUSB-C port sealed.\nWatchdog enabled on the ESC (W) - target drops to zero if commands stop",
+    "text": "Pre-immersion flight checks\n\nRed charging connector closed.\nUSB-C port sealed.\nWatchdog enabled on the ESC (W) - target drops to zero if commands stop\nSet the current limit (MLC) = 6",
     "crumbs": [
       "Overview",
       "Build modules",
@@ -1708,7 +1696,7 @@
     "href": "sessions/11-wet-testing.html#what-data-your-robot-should-log",
     "title": "Module 11 — Wet testing",
     "section": "What data your robot should log",
-    "text": "What data your robot should log\nEvery run should record, at minimum:\n\nPower consumption — the numerator of cost of transport\nIMU data — attitude and acceleration through the run\nFlapping frequency\n\nSince underwater we lose wireless communication, the data needs to be recorded and streamed back wirelessly after the run. There are two places to record data on the flight controller, and the choice matters more than it looks:\n\n\n\n\n\n\n\n\n\nRAM\nFlash\n\n\n\n\nSurvives power loss\nNo\nYes\n\n\nSpeed\nFast, no wear\nSlower, finite write cycles\n\n\nUse it for\nThe normal case\nRuns that cannot afford to be repeated\n\n\n\nThe normal workflow is log to RAM during the run, then broadcast over BLE once the robot is out of the water. Nothing has to be opened and nothing has to be plugged in, which is the whole point: the board is potted from Module 10 and there is no connector to reach.\n\n\n\n\n\n\nWarningRAM is lost the moment power goes\n\n\n\nA brownout, a watchdog reset, or an accidental disconnect takes the whole run with it. Broadcast the data before changing the battery, not after - and if a run is expensive to repeat, write it to flash instead.",
+    "text": "What data your robot should log\nEvery run should record, at minimum:\n\nPower consumption — the numerator of cost of transport\nIMU data — attitude and acceleration through the run\nFlapping frequency\n\nSince underwater we lose wireless communication, the data needs to be recorded and streamed back wirelessly after the run. There are two places to record data on the flight controller, and the choice matters more than it looks:\n\n\n\n\n\n\n\n\n\nRAM\nFlash\n\n\n\n\nSurvives power loss\nNo\nYes\n\n\nSpeed\nFast, no wear\nSlower, finite write cycles\n\n\nUse it for\nThe normal case\nRuns that cannot afford to be repeated\n\n\n\nThe normal workflow is log to RAM during the run, then broadcast over BLE once the robot is out of the water. Nothing has to be opened and nothing has to be plugged in, which is the whole point: the board is potted from Module 10 and there is no connector to reach.\n\n\n\n\n\n\nWarningRAM is lost the moment power goes\n\n\n\nA brownout, a watchdog reset, or an accidental disconnect takes the whole run with it. Broadcast the data before changing the battery, not after - and if a run is expensive to repeat, write it to flash instead.\n\n\n\nGetting power and flapping frequency from the ESC\nThe ESC already measures what you need. Two commands over Serial1 return it:\n\n\n\n\n\n\n\n\nCommand\nReply\nWhat to keep\n\n\n\n\nB\nIBUS:0.84 IT=0.94 Vbus=15.91 Id=... N=1987\nIT, the battery current in A, and Vbus, the battery voltage in V\n\n\nS\nA152.31 then V398.20 on the next line\nV, the motor velocity in rad/s\n\n\n\nB returns the average since the previous B, so polling it at a steady rate (10 Hz is plenty) loses nothing between samples. Send one B at the start of the run and throw the reply away, to clear the average.\nSerial1.println(\"B\");\nString b = Serial1.readStringUntil('\\n');\nfloat current = b.substring(b.indexOf(\"IT=\") + 3).toFloat();     // [A]\nfloat voltage = b.substring(b.indexOf(\"Vbus=\") + 5).toFloat();   // [V]\n\nSerial1.println(\"S\");\nSerial1.readStringUntil('\\n');                                   // angle line, not needed\nfloat velocity = Serial1.readStringUntil('\\n').substring(1).toFloat();   // [rad/s] at the motor\nPower is voltage * current, and the flapping frequency is velocity / 23.04 / TWO_PI. Sending a new target also makes the ESC print a line, so in your own code skip any reply that does not start with IBUS: or V.\nCheck Vbus once against the bench supply’s display before trusting it. The ESC’s voltage sensing is not calibrated per board, and a reading of exactly 16.00 means it is not measuring at all.",
     "crumbs": [
       "Overview",
       "Build modules",
@@ -1732,7 +1720,7 @@
     "href": "sessions/11-wet-testing.html#cost-of-transport",
     "title": "Module 11 — Wet testing",
     "section": "Cost of transport",
-    "text": "Cost of transport\nCost of transport is the score in Module 12. How it is defined and how to measure it - power from the robot’s log, speed from the ceiling cameras - is on the Cost of transport reference page. Read it before your first scored run.\n\n\n\n\n\n\nNoteCheckpoint\n\n\n\nA completed underwater run with power logged and successfully retrieved over BLE, no water ingress on inspection afterwards, and a cost-of-transport figure computed as on the Cost of transport page, with the camera-derived speed.",
+    "text": "Cost of transport\nCost of transport is the score in Module 12. How it is defined and how to measure it - power from the robot’s log, speed from the ceiling cameras - is on the Cost of transport reference page. Read it before your first scored run.\n\n\n\n\n\n\nNoteCheckpoint\n\n\n\nA completed underwater run with power logged and successfully retrieved over BLE, no water ingress on inspection afterwards, and a cost-of-transport figure computed as on the Cost of transport page.",
     "crumbs": [
       "Overview",
       "Build modules",

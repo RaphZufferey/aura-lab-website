@@ -52,6 +52,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-3bc97f2477fb7965bce9454950d60e55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/bootstrap/bootstrap-dark-dea204dea6f735ae4ecf1dae3d686bcc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../site_libs/bootstrap/bootstrap-3bc97f2477fb7965bce9454950d60e55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -553,10 +556,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#summary" id="toc-summary" class="nav-link active" data-scroll-target="#summary">Summary</a></li>
-  <li><a href="#the-competition-rules" id="toc-the-competition-rules" class="nav-link" data-scroll-target="#the-competition-rules">The competition rules</a></li>
-  <li><a href="#requirements" id="toc-requirements" class="nav-link" data-scroll-target="#requirements">Requirements</a></li>
-  <li><a href="#feedback" id="toc-feedback" class="nav-link" data-scroll-target="#feedback">Feedback</a></li>
+  <li><a href="#requirements-for-the-day" id="toc-requirements-for-the-day" class="nav-link active" data-scroll-target="#requirements-for-the-day">Requirements for the day</a></li>
+  <li><a href="#useful-links-at-this-point" id="toc-useful-links-at-this-point" class="nav-link" data-scroll-target="#useful-links-at-this-point">Useful links at this point</a></li>
+  <li><a href="#the-competition-day" id="toc-the-competition-day" class="nav-link" data-scroll-target="#the-competition-day">The competition day</a>
+  <ul class="collapse">
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -583,15 +588,8 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="summary" class="level2">
-<h2 class="anchored" data-anchor-id="summary">Summary</h2>
-<p>Robots are scored in two categories: <strong>most efficient</strong> and <strong>fastest</strong>.</p>
-</section>
-<section id="the-competition-rules" class="level2">
-<h2 class="anchored" data-anchor-id="the-competition-rules">The competition rules</h2>
-</section>
-<section id="requirements" class="level2">
-<h2 class="anchored" data-anchor-id="requirements">Requirements</h2>
+<section id="requirements-for-the-day" class="level2">
+<h2 class="anchored" data-anchor-id="requirements-for-the-day">Requirements for the day</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -600,36 +598,76 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><strong>Bring</strong></td>
-<td>Robot, spare crank–linkage shaft, spare wing, charged packs, the logged cost-of-transport data</td>
+<td>Robot with self-sensing power recording</td>
+</tr>
+<tr class="even">
+<td><strong>Charge</strong></td>
+<td>Battery pack</td>
+</tr>
+<tr class="odd">
+<td><strong>Pre-record</strong></td>
+<td>A video of your robot swimming in case everything fails</td>
+</tr>
+<tr class="even">
+<td><strong>Prepare</strong></td>
+<td>A 1 slide summary of your robot that we will put up on the screen</td>
 </tr>
 </tbody>
 </table>
-<div class="callout callout-style-default callout-important callout-titled">
+</section>
+<section id="useful-links-at-this-point" class="level2">
+<h2 class="anchored" data-anchor-id="useful-links-at-this-point">Useful links at this point</h2>
+<ul>
+<li><p><a href="../sessions/10-waterproofing.html#waterproof-connectors">Waterproof connections</a></p></li>
+<li><p><a href="../sessions/04-control.html#high-speed-calibration">Flapping at high speed (i.e.&nbsp;above 1 Hz)</a></p></li>
+<li><p><a href="../sessions/10-waterproofing.html#charging">Battery charging</a></p></li>
+<li><p><a href="../sessions/09-electronics-dry-test.html#wireless-firmware">Wireless control</a> and <a href="../sessions/11-wet-testing.html#esc-logging">data logging on the robot</a></p></li>
+</ul>
+</section>
+<section id="the-competition-day" class="level2">
+<h2 class="anchored" data-anchor-id="the-competition-day">The competition day</h2>
+<p>Each team gets <u>10 minutes</u>, unlimited swim attempts. We start with a <u>1 minute summary</u> with your <u>background slide</u> on how your robot works. You are free to modify / repair robot between runs. You may use one additional battery.</p>
+<p>For each swim attempt, you should log:</p>
+<ol type="1">
+<li>Externally tracked absolute velocity. We will help with this.</li>
+<li>Proprioceptive sensing of flapping frequency, bus voltage and current. Don’t forget to recover the data after each run / at the end of the runs - depending on how you implemented it.</li>
+</ol>
+<section id="data" class="level3">
+<h3 class="anchored" data-anchor-id="data">Data</h3>
+<p>Velocity will be averaged only in the blue Data capture zone below (we will discart the start and finish). Absolute velocity will be recorded and averaged.</p>
+<p>As soon as you are done with your part of the competition, submit your average tracking voltage and current for each run on our online spreadsheet. Discart the first few flapping cycles to only average on steady-state data.</p>
+<p>Make sure to take photos of your robot for the final report!</p>
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>TBC
+<span class="screen-reader-only">Tip</span>Awards
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Competition format is course material, not in the manufacturing guide. Needed:</p>
 <ul>
-<li>Course layout and run rules for each category</li>
-<li>How cost of transport is computed and normalised across teams with different masses</li>
-<li>Number of attempts, and repair rules between attempts</li>
-<li>How the competition contributes to the grade</li>
-<li>What happens to robots afterwards</li>
+<li><strong>Most efficient</strong> - lowest <a href="../reference/cost-of-transport.html">cost of transport</a></li>
+<li><strong>Fastest</strong> - highest externally tracked swimming speed</li>
+<li><strong>Most novel robot</strong> - judges will decide</li>
+<li><strong>Most scientifically insightful robot</strong> - judges will decide</li>
 </ul>
 </div>
 </div>
+<div id="fig-competition-arena" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-competition-arena-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../Fig/CompetitionArena.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The competition arena. Launch the robot by hand, at mid-depth or on the surface only. The ceiling camera tracks its position through the data capture zone, the robot records its own power, and the run is recorded on the PC at the far left."><img src="../Fig/CompetitionArena.jpg" class="img-fluid figure-img" style="width:100.0%"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-competition-arena-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The competition arena. Launch the robot by hand, at mid-depth or on the surface only. The ceiling camera tracks its position through the data capture zone, the robot records its own power, and the run is recorded on the PC at the far left.
+</figcaption>
+</figure>
+</div>
+
+
 </section>
-<section id="feedback" class="level2">
-<h2 class="anchored" data-anchor-id="feedback">Feedback</h2>
-<p>The final module is a recap and feedback round. This manual is rebuilt each year from what students report -if something in it cost time, say so. Corrections made during this semester are listed in the <a href="../changelog.html">Changelog</a>.</p>
-
-
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
@@ -1077,6 +1115,38 @@ ul.task-list li input[type="checkbox"] {
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
