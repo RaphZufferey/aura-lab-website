@@ -557,10 +557,10 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#requirements-for-the-day" id="toc-requirements-for-the-day" class="nav-link active" data-scroll-target="#requirements-for-the-day">Requirements for the day</a></li>
-  <li><a href="#useful-links-at-this-point" id="toc-useful-links-at-this-point" class="nav-link" data-scroll-target="#useful-links-at-this-point">Useful links at this point</a></li>
   <li><a href="#the-competition-day" id="toc-the-competition-day" class="nav-link" data-scroll-target="#the-competition-day">The competition day</a>
   <ul class="collapse">
   <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
+  <li><a href="#competition-objectives" id="toc-competition-objectives" class="nav-link" data-scroll-target="#competition-objectives">Competition objectives</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -614,19 +614,28 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-</section>
-<section id="useful-links-at-this-point" class="level2">
-<h2 class="anchored" data-anchor-id="useful-links-at-this-point">Useful links at this point</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Useful links at this point
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <ul>
-<li><p><a href="../sessions/10-waterproofing.html#waterproof-connectors">Waterproof connections</a></p></li>
-<li><p><a href="../sessions/04-control.html#high-speed-calibration">Flapping at high speed (i.e.&nbsp;above 1 Hz)</a></p></li>
-<li><p><a href="../sessions/10-waterproofing.html#charging">Battery charging</a></p></li>
-<li><p><a href="../sessions/09-electronics-dry-test.html#wireless-firmware">Wireless control</a> and <a href="../sessions/11-wet-testing.html#esc-logging">data logging on the robot</a></p></li>
+<li><a href="../sessions/10-waterproofing.html#waterproof-connectors">Waterproof connections</a></li>
+<li><a href="../sessions/04-control.html#high-speed-calibration">Flapping at high speed (i.e.&nbsp;above 1 Hz)</a></li>
+<li><a href="../sessions/10-waterproofing.html#charging">Battery charging</a></li>
+<li><a href="../sessions/09-electronics-dry-test.html#wireless-firmware">Wireless control</a> and <a href="../sessions/11-wet-testing.html#esc-logging">data logging on the robot</a></li>
 </ul>
+</div>
+</div>
 </section>
 <section id="the-competition-day" class="level2">
 <h2 class="anchored" data-anchor-id="the-competition-day">The competition day</h2>
-<p>Each team gets <u>10 minutes</u>, unlimited swim attempts. We start with a <u>1 minute summary</u> with your <u>background slide</u> on how your robot works. You are free to modify / repair robot between runs. You may use one additional battery.</p>
+<p>Each team gets <u>10 minutes</u>, unlimited swim attempts. We start with a <u>1 minute summary</u> with your <u>background slide</u> on how your robot works before each team’s runs. You are free to modify / repair robot between runs. You may use one additional battery.</p>
 <p>For each swim attempt, you should log:</p>
 <ol type="1">
 <li>Externally tracked absolute velocity. We will help with this.</li>
@@ -637,6 +646,19 @@ ul.task-list li input[type="checkbox"] {
 <p>Velocity will be averaged only in the blue Data capture zone below (we will discart the start and finish). Absolute velocity will be recorded and averaged.</p>
 <p>As soon as you are done with your part of the competition, submit your average tracking voltage and current for each run on our online spreadsheet. Discart the first few flapping cycles to only average on steady-state data.</p>
 <p>Make sure to take photos of your robot for the final report!</p>
+<div id="fig-competition-arena" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-competition-arena-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../Fig/CompetitionArena.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The competition arena. Launch the robot by hand, at mid-depth or on the surface only. The ceiling camera tracks its position through the data capture zone, the robot records its own power, and the run is recorded on the PC at the far left."><img src="../Fig/CompetitionArena.jpg" class="img-fluid figure-img" style="width:100.0%"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-competition-arena-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The competition arena. Launch the robot by hand, at mid-depth or on the surface only. The ceiling camera tracks its position through the data capture zone, the robot records its own power, and the run is recorded on the PC at the far left.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="competition-objectives" class="level3">
+<h3 class="anchored" data-anchor-id="competition-objectives">Competition objectives</h3>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -649,21 +671,11 @@ ul.task-list li input[type="checkbox"] {
 <div class="callout-body-container callout-body">
 <ul>
 <li><strong>Most efficient</strong> - lowest <a href="../reference/cost-of-transport.html">cost of transport</a></li>
-<li><strong>Fastest</strong> - highest externally tracked swimming speed</li>
+<li><strong>Fastest</strong> - highest externally tracked swimming speed (during a period of at least 2 sec).</li>
 <li><strong>Most novel robot</strong> - judges will decide</li>
 <li><strong>Most scientifically insightful robot</strong> - judges will decide</li>
 </ul>
 </div>
-</div>
-<div id="fig-competition-arena" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-competition-arena-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../Fig/CompetitionArena.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The competition arena. Launch the robot by hand, at mid-depth or on the surface only. The ceiling camera tracks its position through the data capture zone, the robot records its own power, and the run is recorded on the PC at the far left."><img src="../Fig/CompetitionArena.jpg" class="img-fluid figure-img" style="width:100.0%"></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-competition-arena-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: The competition arena. Launch the robot by hand, at mid-depth or on the surface only. The ceiling camera tracks its position through the data capture zone, the robot records its own power, and the run is recorded on the PC at the far left.
-</figcaption>
-</figure>
 </div>
 
 

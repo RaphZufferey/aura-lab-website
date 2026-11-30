@@ -4,7 +4,7 @@
     "href": "sessions/12-competition.html",
     "title": "Module 12 — Competition",
     "section": "",
-    "text": "Bring\nRobot with self-sensing power recording\n\n\nCharge\nBattery pack\n\n\nPre-record\nA video of your robot swimming in case everything fails\n\n\nPrepare\nA 1 slide summary of your robot that we will put up on the screen",
+    "text": "Bring\nRobot with self-sensing power recording\n\n\nCharge\nBattery pack\n\n\nPre-record\nA video of your robot swimming in case everything fails\n\n\nPrepare\nA 1 slide summary of your robot that we will put up on the screen\n\n\n\n\n\n\n\n\n\nNoteUseful links at this point\n\n\n\n\nWaterproof connections\nFlapping at high speed (i.e. above 1 Hz)\nBattery charging\nWireless control and data logging on the robot",
     "crumbs": [
       "Overview",
       "Build modules",
@@ -16,19 +16,7 @@
     "href": "sessions/12-competition.html#requirements-for-the-day",
     "title": "Module 12 — Competition",
     "section": "",
-    "text": "Bring\nRobot with self-sensing power recording\n\n\nCharge\nBattery pack\n\n\nPre-record\nA video of your robot swimming in case everything fails\n\n\nPrepare\nA 1 slide summary of your robot that we will put up on the screen",
-    "crumbs": [
-      "Overview",
-      "Build modules",
-      "Module 12 --- Competition"
-    ]
-  },
-  {
-    "objectID": "sessions/12-competition.html#useful-links-at-this-point",
-    "href": "sessions/12-competition.html#useful-links-at-this-point",
-    "title": "Module 12 — Competition",
-    "section": "Useful links at this point",
-    "text": "Useful links at this point\n\nWaterproof connections\nFlapping at high speed (i.e. above 1 Hz)\nBattery charging\nWireless control and data logging on the robot",
+    "text": "Bring\nRobot with self-sensing power recording\n\n\nCharge\nBattery pack\n\n\nPre-record\nA video of your robot swimming in case everything fails\n\n\nPrepare\nA 1 slide summary of your robot that we will put up on the screen\n\n\n\n\n\n\n\n\n\nNoteUseful links at this point\n\n\n\n\nWaterproof connections\nFlapping at high speed (i.e. above 1 Hz)\nBattery charging\nWireless control and data logging on the robot",
     "crumbs": [
       "Overview",
       "Build modules",
@@ -40,7 +28,7 @@
     "href": "sessions/12-competition.html#the-competition-day",
     "title": "Module 12 — Competition",
     "section": "The competition day",
-    "text": "The competition day\nEach team gets 10 minutes, unlimited swim attempts. We start with a 1 minute summary with your background slide on how your robot works. You are free to modify / repair robot between runs. You may use one additional battery.\nFor each swim attempt, you should log:\n\nExternally tracked absolute velocity. We will help with this.\nProprioceptive sensing of flapping frequency, bus voltage and current. Don’t forget to recover the data after each run / at the end of the runs - depending on how you implemented it.\n\n\nData\nVelocity will be averaged only in the blue Data capture zone below (we will discart the start and finish). Absolute velocity will be recorded and averaged.\nAs soon as you are done with your part of the competition, submit your average tracking voltage and current for each run on our online spreadsheet. Discart the first few flapping cycles to only average on steady-state data.\nMake sure to take photos of your robot for the final report!\n\n\n\n\n\n\nTipAwards\n\n\n\n\nMost efficient - lowest cost of transport\nFastest - highest externally tracked swimming speed\nMost novel robot - judges will decide\nMost scientifically insightful robot - judges will decide\n\n\n\n\n\n\n\n\n\nFigure 1: The competition arena. Launch the robot by hand, at mid-depth or on the surface only. The ceiling camera tracks its position through the data capture zone, the robot records its own power, and the run is recorded on the PC at the far left.",
+    "text": "The competition day\nEach team gets 10 minutes, unlimited swim attempts. We start with a 1 minute summary with your background slide on how your robot works before each team’s runs. You are free to modify / repair robot between runs. You may use one additional battery.\nFor each swim attempt, you should log:\n\nExternally tracked absolute velocity. We will help with this.\nProprioceptive sensing of flapping frequency, bus voltage and current. Don’t forget to recover the data after each run / at the end of the runs - depending on how you implemented it.\n\n\nData\nVelocity will be averaged only in the blue Data capture zone below (we will discart the start and finish). Absolute velocity will be recorded and averaged.\nAs soon as you are done with your part of the competition, submit your average tracking voltage and current for each run on our online spreadsheet. Discart the first few flapping cycles to only average on steady-state data.\nMake sure to take photos of your robot for the final report!\n\n\n\n\n\n\nFigure 1: The competition arena. Launch the robot by hand, at mid-depth or on the surface only. The ceiling camera tracks its position through the data capture zone, the robot records its own power, and the run is recorded on the PC at the far left.\n\n\n\n\n\nCompetition objectives\n\n\n\n\n\n\nTipAwards\n\n\n\n\nMost efficient - lowest cost of transport\nFastest - highest externally tracked swimming speed (during a period of at least 2 sec).\nMost novel robot - judges will decide\nMost scientifically insightful robot - judges will decide",
     "crumbs": [
       "Overview",
       "Build modules",

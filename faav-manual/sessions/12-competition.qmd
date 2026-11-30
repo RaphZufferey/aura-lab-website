@@ -11,19 +11,18 @@ title: "Module 12 --- Competition"
 | **Pre-record** | A video of your robot swimming in case everything fails |
 | **Prepare** | A 1 slide summary of your robot that we will put up on the screen |
 
+::: callout-note
 ## Useful links at this point
 
 - [Waterproof connections](/sessions/10-waterproofing.qmd#waterproof-connectors)
-
 - [Flapping at high speed (i.e. above 1 Hz)](/sessions/04-control.qmd#high-speed-calibration)
-
 - [Battery charging](/sessions/10-waterproofing.qmd#charging)
-
 - [Wireless control](/sessions/09-electronics-dry-test.qmd#wireless-firmware) and [data logging on the robot](/sessions/11-wet-testing.qmd#esc-logging)
+:::
 
 ## The competition day
 
-Each team gets [10 minutes]{.underline}, unlimited swim attempts. We start with a [1 minute summary]{.underline} with your [background slide]{.underline} on how your robot works. You are free to modify / repair robot between runs. You may use one additional battery.
+Each team gets [10 minutes]{.underline}, unlimited swim attempts. We start with a [1 minute summary]{.underline} with your [background slide]{.underline} on how your robot works before each team's runs. You are free to modify / repair robot between runs. You may use one additional battery.
 
 For each swim attempt, you should log:
 
@@ -38,13 +37,15 @@ As soon as you are done with your part of the competition, submit your average t
 
 Make sure to take photos of your robot for the final report!
 
+![The competition arena. Launch the robot by hand, at mid-depth or on the surface only. The ceiling camera tracks its position through the data capture zone, the robot records its own power, and the run is recorded on the PC at the far left.](/Fig/CompetitionArena.jpg){#fig-competition-arena width="100%"}
+
+### Competition objectives
+
 ::: callout-tip
 ## Awards
 
 - **Most efficient** - lowest [cost of transport](/reference/cost-of-transport.qmd)
-- **Fastest** - highest externally tracked swimming speed
+- **Fastest** - highest externally tracked swimming speed (during a period of at least 2 sec).
 - **Most novel robot** - judges will decide
 - **Most scientifically insightful robot** - judges will decide
 :::
-
-![The competition arena. Launch the robot by hand, at mid-depth or on the surface only. The ceiling camera tracks its position through the data capture zone, the robot records its own power, and the run is recorded on the PC at the far left.](/Fig/CompetitionArena.jpg){#fig-competition-arena width="100%"}
