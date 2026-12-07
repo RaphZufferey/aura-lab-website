@@ -71,8 +71,14 @@
 				.each(function() {
 
 					var	$this = $(this),
-						id = $this.attr('href'),
-						$section = $(id);
+						id = $this.attr('href');
+
+					// Link to another page (e.g. research/urop.html)? Not a section; bail
+					// before $(id) chokes on it as a selector.
+						if (id.charAt(0) != '#')
+							return;
+
+					var	$section = $(id);
 
 					// No section for this link? Bail.
 						if ($section.length < 1)
