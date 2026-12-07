@@ -16,6 +16,189 @@
     <noscript>
         <link rel="stylesheet" href="/assets/css/noscript.css" />
     </noscript>
+    <style>
+        /* ── UROP project cards ────────────────────────────────────────
+           Image on the left, title / quick facts / one-line summary on
+           the right, full description behind a native <details> toggle
+           (no JS). Kept inline like index.html's press cards so a cached
+           main.css can't leave them unstyled. Stacks on narrow screens.
+           ─────────────────────────────────────────────────────────── */
+
+        .urop-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75em;
+            margin: 0 0 3em 0;
+        }
+
+        .urop-card {
+            display: flex;
+            gap: 1.5em;
+            padding: 1.5em;
+            background: #ffffff;
+            border: 1px solid #e3e8ee;
+            border-left: 4px solid #3E88A6;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(9, 73, 143, 0.06);
+            font-size: 0.85em;
+        }
+
+        .urop-card-img {
+            flex: 0 0 180px;
+            width: 180px;
+            height: 180px;
+            border-radius: 6px;
+            border: 1px solid #eef1f4;
+            background: #ffffff;
+            object-fit: contain;
+        }
+
+        .urop-card-img.placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1em;
+            color: #8a9aab;
+            background: #f4f7fa;
+            border: 1px dashed #c3cfdb;
+            font-size: 0.85em;
+        }
+
+        .urop-card-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .urop-card-title {
+            margin: 0 0 0.4em 0 !important;
+            color: #09498f !important;
+            font-size: 1.3em;
+            line-height: 1.25;
+        }
+
+        .urop-card-meta {
+            margin: 0 0 0.75em 0;
+            color: #555555;
+            line-height: 1.6;
+        }
+
+        /* main.css sets strong/b to white for the dark theme sections */
+        .urop-card strong,
+        .urop-card b {
+            color: #333333;
+        }
+
+        .urop-card-meta a {
+            color: #09498f;
+            text-decoration: underline;
+        }
+
+        .urop-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4em;
+            margin: 0 0 0.9em 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .urop-tags li {
+            padding: 0.15em 0.75em !important;
+            border-radius: 999px;
+            background: #e8f1f6;
+            color: #09498f !important;
+            font-size: 0.85em;
+            text-align: left !important;
+        }
+
+        .urop-card p.dark,
+        .urop-card ul.dark li,
+        .urop-card ol.dark li {
+            text-align: left;
+        }
+
+        .urop-card p.dark {
+            margin: 0 0 1em 0;
+        }
+
+        .urop-card details > summary {
+            display: inline-block;
+            cursor: pointer;
+            list-style: none;
+            padding: 0.35em 1em;
+            border: 1px solid #3E88A6;
+            border-radius: 999px;
+            color: #09498f;
+            font-size: 0.9em;
+            user-select: none;
+            transition: background 0.2s ease;
+        }
+
+        .urop-card details > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .urop-card details > summary:hover {
+            background: #e8f1f6;
+        }
+
+        .urop-card details > summary::after {
+            content: " \25BE";
+        }
+
+        .urop-card details[open] > summary::after {
+            content: " \25B4";
+        }
+
+        .urop-card details .less,
+        .urop-card details[open] .more {
+            display: none;
+        }
+
+        .urop-card details[open] .less {
+            display: inline;
+        }
+
+        .urop-details {
+            margin-top: 1.25em;
+            padding-top: 0.5em;
+            border-top: 1px solid #e3e8ee;
+        }
+
+        .urop-details h5 {
+            margin: 1.25em 0 0.5em 0 !important;
+            color: #3E88A6 !important;
+            font-size: 0.8em;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .urop-details ul,
+        .urop-details ol {
+            margin: 0 0 1em 0;
+        }
+
+        .urop-details li ul {
+            margin: 0.25em 0 0.5em 0;
+            list-style: circle;
+        }
+
+        .urop-details li {
+            margin-bottom: 0.3em;
+        }
+
+        @media screen and (max-width: 736px) {
+            .urop-card {
+                flex-direction: column;
+                padding: 1.25em;
+            }
+
+            .urop-card-img {
+                align-self: center;
+            }
+        }
+    </style>
 </head>
 
 <body class="is-preload">
@@ -61,35 +244,228 @@
                 Note: AI-generated emails paraphrasing the lab's ideas will not get significant attention.
                 </p>
                 <h3 class="major dark">Projects</h3>
-                <h4 class="major dark">Bio-Inspired Robot Design</h4>
-                <p class="dark">
-                Flapping wing robots have the potential to be more maneuverable and efficient than quadrotor drones. Further, our
-                group is interested in their uses in underwater sampling and exploration. The parameter space of these robots is highly
-                underexplored, and so we're interested in finding more optimal configurations for these robots. We're looking for highly
-                motivated students interested looking to tackle tough challenges in the following areas:
-                <ul class="dark">
-                    <li>Design and manufacturing of flapping wing robots</li>
-                    <li>Integration of new flapping wing mechanisms into robot chassis</li>
-                    <li>Waterproofing and lightweighting of the system</li>
-                    <li>System validation and characterization</li>
-                </ul>
-                </p>
-                
-                <h4 class="major dark">Environmental DNA Sampling</h4>
+                <div class="urop-cards">
 
-                <p class="dark">
-                Environmental DNA sampling is a technology that enables biologists to measure the presence and
-                concentration of marine organisms in an area without invasive techniques like nets. Our lab is hoping to take filtered
-                water samples using a highly efficient hydrofoil robot to enable low cost and repeatable eDNA sampling. We're looking
-                for motivated students interested in taking on projects in one (or more) of the following areas:
-                <ul class="dark">
-                    <li>Design and manufacturing of a fluidic system for taking eDNA samples</li>
-                    <li>Integration of the fluidic system into the hydrofoil robot</li>
-                    <li>Improvement of the electrical system driving the sampler</li>
-                    <li>Experimental design and validation of sample quality</li>
-                </ul>
-                </p>
-                
+                    <!-- ── Project: waterproof micro servo ─────────────────── -->
+                    <article class="urop-card">
+                        <img class="urop-card-img" src="images/urop/servo_waterproof.jpeg" alt="A servo motor in a black waterproof housing with a sealed output shaft" />
+                        <div class="urop-card-body">
+                            <h4 class="urop-card-title">Design and Development of a Microservo for High-Pressure Marine Applications</h4>
+                            <p class="urop-card-meta">
+                                <strong>Points of Contact:</strong> Matt Fernandez (<a href="mailto:mattfern@mit.edu">mattfern@mit.edu</a>);
+                                Ethan Fulcher (<a href="mailto:efulcher@mit.edu">efulcher@mit.edu</a>)
+                            </p>
+                            <ul class="urop-tags">
+                                <li>Spring 2027 or IAP + Spring 2027</li>
+                                <li>10&ndash;15 hrs/week</li>
+                                <li>Micro-machining &amp; CAM</li>
+                            </ul>
+                            <p class="dark">
+                                Off-the-shelf waterproof servos are expensive, poorly sealed, or bulky, and DIY fixes typically
+                                last only months. In this project you will design, prototype, machine, and test custom
+                                components &ndash; housings, shaft interfaces, and dynamic seals &ndash; that adapt a commercial
+                                micro servo for high-pressure underwater use, validated at 100&nbsp;m depth and on the lab's
+                                robots. Expect substantial precision micro-machining and Fusion CAM programming.
+                            </p>
+
+                            <details>
+                                <summary><span class="more">Read full description</span><span class="less">Show less</span></summary>
+                                <div class="urop-details">
+                                    <h5>Problem statement</h5>
+                                    <p class="dark">
+                                        Servo motors prove essential to robotics prototyping in and out of our lab. They remain useful
+                                        in underwater applications; however, the current state-of-the-art servos in marine environments
+                                        are either expensive, have insufficient waterproof ratings, or require bulky casings. Much of
+                                        this stems from the geometry of standard servo motors and how their output shafts interact with
+                                        their outer casings, making them difficult to waterproof even with a variety of DIY solutions
+                                        online. Such solutions typically give a lifespan on the order of months depending on quality,
+                                        but we know this can be significantly improved with a few carefully thought-out custom components.
+                                    </p>
+
+                                    <h5>Project description</h5>
+                                    <p class="dark">
+                                        In this project, you will design, prototype, machine, and test the necessary added components
+                                        to take a commercial micro servo motor and adapt it for high-pressure underwater scenarios. A
+                                        large portion of this project will involve design for micro-machining, followed by creating and
+                                        executing CAM programming for CNC machining. This will involve the potential design of housings,
+                                        shaft interfaces, and dynamic seal systems, all of which include very small and intricate
+                                        details for a servo motor of this scale. This requires high precision.
+                                    </p>
+
+                                    <h5>Skill requirements</h5>
+                                    <ul class="dark">
+                                        <li>Extensive familiarity with machining and CAM programming
+                                            <ul class="dark">
+                                                <li>This project requires complex micro-machining with high tolerances; successful
+                                                    applicants will have extensive machining experience and familiarity with machining
+                                                    to tolerances at or below &plusmn;0.001&nbsp;in</li>
+                                                <li>CAM will be programmed in Fusion CAM</li>
+                                            </ul>
+                                        </li>
+                                        <li>CAD experience &ndash; Fusion or SolidWorks</li>
+                                        <li><strong>Bonus:</strong>
+                                            <ul class="dark">
+                                                <li>Familiarity with the Hobby Shop Menig CNC mill</li>
+                                                <li>Basic manufacturing and assembly methods</li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+
+                                    <h5>Deliverables</h5>
+                                    <ol class="dark">
+                                        <li><strong>Timeline with expectations for finishing each deliverable</strong>
+                                            <ul class="dark">
+                                                <li>A reasonable timeline for completion of this project is essential. To ensure this,
+                                                    the UROP should create a reasonable timeline (with sufficient buffer) for each of
+                                                    the following milestones</li>
+                                                <li>10&ndash;15 hour/week expectation</li>
+                                            </ul>
+                                        </li>
+                                        <li><strong>Waterproof servo shaft output prototype</strong> (tested to 100&nbsp;m depth pressure)
+                                            <ul class="dark">
+                                                <li>The most challenging aspect of this project is developing a small gasket system to
+                                                    allow output shaft rotation while also maintaining waterproof seals. This
+                                                    deliverable will demonstrate a design that can satisfy this requirement</li>
+                                            </ul>
+                                        </li>
+                                        <li><strong>Servo top housing machined and tested</strong>
+                                            <ul class="dark">
+                                                <li>This is the most challenging machining operation. The top housing of the servo
+                                                    (which houses the output shaft as well as internal gear shaft supports) must be
+                                                    redesigned and machined to allow the servo to function normally and house the new
+                                                    servo shaft output from deliverable 2</li>
+                                                <li>Must test that servo functions normally</li>
+                                            </ul>
+                                        </li>
+                                        <li><strong>Completed waterproof servo housing</strong>
+                                            <ul class="dark">
+                                                <li>Design other housings to ensure waterproof function of servo at depth</li>
+                                            </ul>
+                                        </li>
+                                        <li><strong>Testing trials</strong>
+                                            <ul class="dark">
+                                                <li>Evaluate servo at 100-meter pressure depth</li>
+                                                <li>Evaluate servo for lifecycle testing</li>
+                                                <li>Evaluate servo on lab robots</li>
+                                            </ul>
+                                        </li>
+                                        <li><strong>Final report and presentation</strong>
+                                            <ul class="dark">
+                                                <li>Expectation that at the end of the UROP there is a final presentation to the lab
+                                                    as well as a final report deliverable</li>
+                                            </ul>
+                                        </li>
+                                    </ol>
+
+                                    <h5>Timeframe</h5>
+                                    <p class="dark">
+                                        We are looking for UROPs for Spring 2027, or IAP + Spring 2027 for this role (potential for
+                                        extension to future terms).
+                                    </p>
+                                </div>
+                            </details>
+                        </div>
+                    </article>
+
+                    <!-- ── Project: eDNA sampling ─────────────────────────────
+                         ───────────────────────────────────────────────────── -->
+                    <article class="urop-card">
+                        <img class="urop-card-img" src="images/urop/hydro_back_square.jpg"
+                            alt="The hydrofoil robot used for eDNA sampling" />
+                        <div class="urop-card-body">
+                            <h4 class="urop-card-title">Environmental DNA Sampling</h4>
+                            <p class="urop-card-meta">
+                                <strong>Point of Contact:</strong> Jonah Jaffe (<a href="mailto:jonah@mit.edu">jonah@mit.edu</a>)
+                            </p>
+                            <ul class="urop-tags">
+                                <li>Spring, Summer, Fall</li>
+                                <li>10-15 hrs/week (semester), 30 hrs/week (Summer)</li>
+                                <li>Fluidic System Design</li>
+                                <li>Robot Integration</li>
+                                <li>Marine Robotics</li>
+                            </ul>
+                            <p class="dark">
+                                Environmental DNA (eDNA) lets biologists measure the presence and concentration of marine
+                                organisms without invasive techniques like nets. We are building a novel fluidic sampler for a highly
+                                efficient hydrofoil robot to take filtered water samples, enabling low-cost and repeatable eDNA
+                                sampling. Work spans fluidic system design, robot integration, sampler electronics, and
+                                validation of sample quality. Looking for highly motivated students with interest in potentially 
+                                staying with the project through multiple semesters.
+                            </p>
+
+                            <details>
+                                <summary><span class="more">Read full description</span><span class="less">Show less</span></summary>
+                                <div class="urop-details">
+                                    <h5>Problem statement</h5>
+                                    <p class="dark">
+                                        Environmental DNA sampling is a technology that enables biologists to measure the presence and
+                                        concentration of marine organisms in an area without invasive techniques like nets. Currently,
+                                        robotics samplers are designed primarily for subsea use and as such, they are quite heavy and expensive
+                                        (8 to 80 kg, $10k to $2M depending on sample count and quality). We are building a sampler to meet a new 
+                                        class of specifications, wehre we want to target weights on the order of 3 kg and hit sample counts of 48-144
+                                        samples per mission, and we aim to achive this by no longer meeting the subsea requirements.
+                                        
+                                    </p>
+
+                                    <h5>Project description</h5>
+                                    <p class="dark">
+                                        We have already developed an existing prototype of the fluidic sampler and have significant data
+                                        on its initial efficacy. The next steps are to improve the initial system design, develop a more
+                                        compact version of the sampler, and integrate it into the hydrofoil robot for field testing. This 
+                                        project is looking for a student looking to take on the full-stack of this system, from mechanical
+                                        design, electronics integration and some simple software development. This project may also include
+                                        a trip to Woods Hole Oceanographic Institution for field testing.
+                                    </p>
+                                    <ul class="dark">
+                                        <li>Design and manufacturing of a fluidic system for taking eDNA samples</li>
+                                        <li>Integration of the fluidic system into the hydrofoil robot</li>
+                                        <li>Improvement of the electrical system driving the sampler</li>
+                                        <li>Experimental design and validation of sample quality</li>
+                                    </ul>
+
+                                    <h5>Skill requirements</h5>
+                                    <ul class="dark">
+                                        <li>Fluidic System Design</li>
+                                        <li>Robot Integration</li>
+                                        <li><strong>Bonus:</strong> Marine Robotics</li>
+                                    </ul>
+
+                                    <h5>Deliverables</h5>
+                                    <ol class="dark">
+                                        <li><strong>Version 2 Prototype Delivery</strong>
+                                            <ul class="dark">
+                                                <li>Prototype can pump through all filters in a 24 sample cell.</li>
+                                                <li>Prototype integrates with the hydrofoil robot such that samples can be commanded through the microcontroller interface.</li>
+                                            </ul>
+                                        </li>
+                                        <li><strong>Compact Sampler Prototype</strong>
+                                            <ul class="dark">
+                                                <li>Proof of concept is delivered with the smaller the smaller 13g solenoids for a 6 sample prototype</li>
+                                                <li>Metrics of efficacy of self cleaning are measured using pH and TDS</li>
+                                            </ul>
+                                        </li>
+                                        <li><strong>Final report and presentation</strong>
+                                            <ul class="dark">
+                                                <li>Final report detailing the design, development, and testing of the fluidic system.</li>
+                                                <li>Presentation to the research group and advisors.</li>
+                                            </ul>
+                                        </li>
+                                    </ol>
+
+                                    <h5>Timeframe</h5>
+                                    <p class="dark">
+                                        This project is looking for a student starting in the Spring, or potentially the Summer in a more full-time
+                                        capacity. The opportunity to stay with this project and push it to publication is something we're looking for
+                                        in highly motivated students, and we have multiple semesters of runway to develop this project.
+                                    </p>
+                                </div>
+                            </details>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
         </section>
 
     </div>
